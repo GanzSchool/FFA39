@@ -4,9 +4,11 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title></title>
-    <link rel="stylesheet" href="">
-    <link href="" rel="stylesheet">
+    <title>Fagyizó • Válaszd ki a kedvenced</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
 </head>
 
 <body class="bg-light">
@@ -15,35 +17,184 @@
         <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
             <div class="container">
 
-  
+                <a class="navbar-brand fw-bold" href="#">
+                    <span class="text-primary">Fagyizó</span> Studio
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="nav">
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+                        <li class="nav-item"><a class="nav-link" href="#fooldal">Főoldal</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#lekerdezes">Kínálat</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#statisztika">Statisztika</a></li>
+                        <li class="nav-item">
+                            <a class="btn btn-sm btn-primary" href="./add-fagyi.html">Új fagyi</a>
+                        </li>
+                    </ul>
+                </div>
 
             </div>
         </nav>
     </header>
 
     <section id="fooldal" class="hos-szekcio position-relative min-vh-100">
-
+        <div class="hos-hatter">
+            <img src="./bg.jpg" alt="Fagylalt háttér" class="hos-kep">
+            <div class="hos-reteg"></div>
+        </div>
+        <div class="container hos-tartalom text-center text-white">
+            <p class="text-uppercase fw-semibold mb-2 small text-light-emphasis">Kézműves fagylaltok</p>
+            <h1 class="display-4 fw-bold mb-3">Ízek, amikre visszavágysz</h1>
+            <p class="lead mb-4">Frissen főzött krémek, pörkölt magok, szezonális gyümölcsök – egy kattintásra.</p>
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <a class="btn btn-primary btn-lg shadow" href="#lekerdezes">Felfedezem</a>
+                <a class="btn btn-outline-light btn-lg" href="./add-fagyi.html">Új íz hozzáadása</a>
+            </div>
+        </div>
     </section>
 
     <section id="lekerdezes" class="min-vh-100 py-5 bg-white szekcio-eltolas">
         <div class="container">
+            <div class="row g-4 align-items-end mb-4">
+                <div class="col-12 col-lg-3">
+                    <label class="form-label fw-semibold">Név</label>
+                    <input type="text" class="form-control" id="fagyiNevKereso" placeholder="pl. Málna">
+                </div>
+                <div class="col-6 col-lg-3">
+                    <label class="form-label fw-semibold">Típus</label>
+                    <select class="form-select" id="tipusSzuro">
+                        <option value="">Mind</option>
+                    </select>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <label class="form-label fw-semibold">Elérhetőség</label>
+                    <select class="form-select" id="elerhetosegSzuro">
+                        <option value="">Mind</option>
+                        <option value="elerheto">Elérhető</option>
+                        <option value="nemelerheto">Nem elérhető</option>
+                    </select>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <label class="form-label fw-semibold">Rendezés</label>
+                    <select class="form-select" id="rendezesValaszto">
+                        <option value="">Alapértelmezett</option>
+                        <option value="nevnovekvo">Név ↑</option>
+                        <option value="nevcsokkeno">Név ↓</option>
+                        <option value="arnovekvo">Ár ↑</option>
+                        <option value="arcsokkeno">Ár ↓</option>
+                    </select>
+                </div>
+                <div class="col-6 col-lg-2 d-grid">
+                    <button class="btn btn-primary" id="fagyiLekerdezoGomb">Lekérdezés</button>
+                </div>
+            </div>
 
+            <div id="uzenet" class="alert d-none" role="alert"></div>
+
+            <div id="fagyiKartyaTarolo" class="row g-4"></div>
         </div>
     </section>
 
     <section id="statisztika" class="min-vh-100 py-5 bg-light szekcio-eltolas">
         <div class="container">
 
+            <div class="d-flex flex-column flex-md-row gap-3 align-items-md-center mb-4">
+                <div>
+                    <h2 class="h4 fw-bold mb-1">Statisztikák</h2>
+                    <p class="text-secondary mb-0 small">Válaszd ki, mit szeretnél látni.</p>
+                </div>
+                <div class="ms-md-auto" style="min-width: 240px;">
+                    <select class="form-select" id="statisztikaValaszto">
+                        <option value="legnepszerubb">Top 10 legnépszerűbb</option>
+                        <option value="legdragabb">Top 10 legdrágább</option>
+                        <option value="elerheto">Elérhető ízek</option>
+                        <option value="tipusonkent">Darab típusonként</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-responsive shadow-sm bg-white rounded-4">
+                <table class="table align-middle mb-0">
+                    <thead class="table-light" id="statisztikaFejlecSor"></thead>
+                    <tbody id="statisztikaTorzs"></tbody>
+                </table>
+            </div>
+
+            <div id="statisztikaUzenet" class="alert alert-info mt-3 d-none"></div>
 
         </div>
     </section>
 
+    <!-- Szerkesztés modal -->
+    <div class="modal fade" id="szerkesztesModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow">
+                <div class="modal-header">
+                    <h5 class="modal-title">Fagyi szerkesztése</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form id="szerkesztesUrlap" class="modal-body vstack gap-3">
+                    <div>
+                        <label class="form-label fw-semibold">Név</label>
+                        <input type="text" class="form-control" name="fagyiNev" required>
+                    </div>
+                    <div>
+                        <label class="form-label fw-semibold">Típus</label>
+                        <select class="form-select" name="fagyiTipus" id="szerkesztesFagyiTipus" required>
+                            <option value="">Válassz típust</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="form-label fw-semibold">Ár (Ft)</label>
+                        <input type="number" class="form-control" name="fagyiAr" min="1" step="1" required>
+                    </div>
+                    <div>
+                        <label class="form-label fw-semibold">Elérhető?</label>
+                        <select class="form-select" name="fagyiElerheto" required>
+                            <option value="igen">Igen</option>
+                            <option value="nem">Nem</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="form-label fw-semibold">Leírás</label>
+                        <textarea class="form-control" name="fagyiLeiras" rows="3"></textarea>
+                    </div>
+                    <div class="modal-footer px-0 pb-0">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Mégse</button>
+                        <button type="submit" class="btn btn-primary">Mentés</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Törlés modal -->
+    <div class="modal fade" id="torlesModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow">
+                <div class="modal-body">
+                    <h5 class="fw-bold mb-2">Biztosan törlöd?</h5>
+                    <p class="text-secondary mb-4" id="torlesSzoveg"></p>
+                    <div class="d-flex gap-2 justify-content-end">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Mégse</button>
+                        <button type="button" class="btn btn-danger" id="torlesMegerosites">Törlés</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <footer class="bg-white border-top py-3">
-  
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+            <span class="fw-semibold">Fagyizó Studio</span>
+            <small class="text-secondary">Készítette a GanzSchool csapata</small>
+        </div>
     </footer>
 
-    <script src=""></script>
-    <script src=""></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./app.js"></script>
     
 </body>
 
